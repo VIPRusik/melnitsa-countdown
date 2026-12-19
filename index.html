@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Мельница — До 1 января 2027 во всём мире</title>
+  <meta name="description" content="Таймер в реальном времени до того момента, как 1 января 2027 года настанет абсолютно во всём мире (UTC−12, острова Бейкер и Хауленд). Официальная страница-отсчёт для мода «Мельница» (Hearts of Iron IV)." />
+  <meta name="theme-color" content="#0d1017" />
+  <link rel="icon" href="assets/flags/KIE.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Навигация -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <img src="assets/flags/KIE.png" alt="Герб Киева" class="brand-flag" width="32" height="27" />
+        <span class="brand-text">МЕЛЬНИЦА</span>
+        <span class="brand-badge">HOI4 • v0.1</span>
+      </a>
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#wave">Волна 2027</a>
+        <a href="#mod">О моде</a>
+        <a href="#realms">Державы</a>
+        <a href="#gallery">Галерея</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Главный экран с живым таймером -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="assets/bg_bogatyri.jpg" alt="" class="hero-bg-img" />
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="container hero-content">
+        <img src="assets/logo.png" alt="Сердца Железные" class="hero-logo" />
+
+        <div class="hero-eyebrow">
+          <span class="dot-live" id="live-dot"></span>
+          <span id="hero-status-label">ЖИВОЙ ОТСЧЁТ • ВСЕЛЕННАЯ «МЕЛЬНИЦЫ»</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-title">
+          До 1 января 2027 года<br />
+          <span class="gold-text">абсолютно во всём мире</span>
+        </h1>
+
+        <p class="hero-subtitle" id="hero-subtitle">
+          Отсчёт идёт до полуночи в самом западном часовом поясе Земли — <strong>UTC−12</strong> (острова Бейкер и Хауленд, <em>1 января 2027, 12:00 UTC</em> / <span id="local-target-text">загрузка...</span>).
+        </p>
+
+        <!-- Основной таймер -->
+        <div class="countdown-panel" id="countdown-panel" role="timer" aria-live="off">
+          <div class="countdown-grid" id="countdown-grid">
+            <div class="time-card">
+              <div class="time-value" id="cd-days">00</div>
+              <div class="time-label" id="lbl-days">дней</div>
+            </div>
+            <div class="time-sep" aria-hidden="true">:</div>
+            <div class="time-card">
+              <div class="time-value" id="cd-hours">00</div>
+              <div class="time-label" id="lbl-hours">часов</div>
+            </div>
+            <div class="time-sep" aria-hidden="true">:</div>
+            <div class="time-card">
+              <div class="time-value" id="cd-minutes">00</div>
+              <div class="time-label" id="lbl-minutes">минут</div>
+            </div>
+            <div class="time-sep" aria-hidden="true">:</div>
+            <div class="time-card time-card-sec">
+              <div class="time-value" id="cd-seconds">00</div>
+              <div class="time-label" id="lbl-seconds">секунд</div>
+            </div>
+          </div>
+
+          <div class="subsecond-track" aria-hidden="true">
+            <div class="subsecond-bar" id="subsecond-bar"></div>
+          </div>
+
+          <div class="countdown-meta">
+            <span>Сейчас в мире (UTC): <strong id="now-utc">--:--:--</strong></span>
+            <span class="meta-divider">•</span>
+            <span>Твоё время: <strong id="now-local">--:--:--</strong></span>
+            <span class="meta-divider">•</span>
+            <span id="elapsed-note">До финала волны: <strong>UTC−12</strong></span>
+          </div>
+        </div>
+
+        <!-- Ключевые вехи -->
+        <div class="milestones" aria-label="Ключевые часовые пояса">
+          <article class="milestone-card" id="ms-first">
+            <div class="milestone-top">
+              <span class="ms-offset">UTC+14</span>
+              <span class="ms-badge" id="ms-first-badge">Ожидание</span>
+            </div>
+            <h3>Кирибати (первыми!)</h3>
+            <p class="ms-timer" id="ms-first-timer">--:--:--</p>
+            <p class="ms-date">31 дек 2026, 10:00 UTC</p>
+          </article>
+
+          <article class="milestone-card" id="ms-msk">
+            <div class="milestone-top">
+              <span class="ms-offset">UTC+3</span>
+              <span class="ms-badge" id="ms-msk-badge">Ожидание</span>
+            </div>
+            <h3>Москва / Киев 963 г.</h3>
+            <p class="ms-timer" id="ms-msk-timer">--:--:--</p>
+            <p class="ms-date">31 дек 2026, 21:00 UTC</p>
+          </article>
+
+          <article class="milestone-card" id="ms-utc">
+            <div class="milestone-top">
+              <span class="ms-offset">UTC+0</span>
+              <span class="ms-badge" id="ms-utc-badge">Ожидание</span>
+            </div>
+            <h3>Лондон / Гринвич</h3>
+            <p class="ms-timer" id="ms-utc-timer">--:--:--</p>
+            <p class="ms-date">1 янв 2027, 00:00 UTC</p>
+          </article>
+
+          <article class="milestone-card milestone-final" id="ms-last">
+            <div class="milestone-top">
+              <span class="ms-offset">UTC−12</span>
+              <span class="ms-badge" id="ms-last-badge">Финал</span>
+            </div>
+            <h3>Бейкер и Хауленд</h3>
+            <p class="ms-timer" id="ms-last-timer">--:--:--</p>
+            <p class="ms-date">1 янв 2027, 12:00 UTC</p>
+          </article>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#wave" class="btn btn-primary">Смотреть волну по планете</a>
+          <a href="#realms" class="btn btn-ghost">Державы 963 года</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Волна Нового года по часовым поясам -->
+    <section class="section" id="wave">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">26 часов перехода</span>
+          <h2 class="section-title">Волна Нового года по часовым поясам</h2>
+          <p class="section-desc">
+            Новый год шагает по Земле с востока на запад: от островов Лайн (<code>UTC+14</code>) до необитаемых островов Бейкер и Хауленд (<code>UTC−12</code>). Нажми на любой пояс, чтобы увидеть точное время встречи 2027-го.
+          </p>
+        </div>
+
+        <div class="wave-box">
+          <div class="wave-summary">
+            <div>
+              <div class="wave-stat-label">Поясов уже в 2027 году</div>
+              <div class="wave-stat-value"><span id="zones-done">0</span> <span class="muted">/ 27</span></div>
+            </div>
+            <div class="wave-progress-wrap">
+              <div class="wave-progress-head">
+                <span id="wave-status-text">Планета ещё готовится встречать 2027 год</span>
+                <strong id="wave-percent">0.0%</strong>
+              </div>
+              <div class="wave-progress-track">
+                <div class="wave-progress-fill" id="wave-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tz-strip" id="tz-strip" role="list" aria-label="Шкала часовых поясов от UTC+14 до UTC-12"></div>
+
+          <div class="tz-inspector" id="tz-inspector">
+            <div class="tz-insp-main">
+              <span class="tz-insp-offset" id="tz-insp-offset">UTC+3</span>
+              <div>
+                <div class="tz-insp-name" id="tz-insp-name">Москва, Санкт-Петербург, Минск, Найроби</div>
+                <div class="tz-insp-time" id="tz-insp-time">Полночь 2027 наступит: 31 декабря 2026, 21:00 UTC</div>
+              </div>
+            </div>
+            <div class="tz-insp-countdown" id="tz-insp-countdown">--:--:--</div>
+          </div>
+
+          <div class="preview-controls">
+            <span class="preview-label">Режим предпросмотра волны:</span>
+            <button type="button" class="chip is-active" data-sim="live">Реальное время</button>
+            <button type="button" class="chip" data-sim="half">Середина волны (UTC+1)</button>
+            <button type="button" class="chip" data-sim="final">Финал (−3 сек до 100%)</button>
+            <button type="button" class="chip" data-sim="celebrate">100% Земли в 2027!</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- О моде -->
+    <section class="section section-alt" id="mod">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Hearts of Iron IV • 1.20.*</span>
+          <h2 class="section-title">Что такое «Мельница»</h2>
+          <p class="section-desc">
+            Глобальный мод во вселенной студии «Мельница» и европейских сказок: Русь 963 года, Тридевятое и Тридесятое царства, Шамахань, Тевтонский орден и даже Болото Шрека на западе Англии.
+          </p>
+        </div>
+
+        <div class="mod-layout">
+          <div class="map-frame">
+            <button type="button" class="map-zoom-btn" id="open-map-btn" aria-label="Открыть карту мира в большом размере">
+              <img src="assets/bg_europe.jpg" alt="Политическая карта мира мода Мельница" loading="lazy" />
+              <span class="map-caption">
+                <strong>Карта мода «Мельница»</strong>
+                <span>Нажми, чтобы увеличить</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="mod-info">
+            <div class="stats-grid">
+              <div class="stat-tile">
+                <div class="stat-num">858</div>
+                <div class="stat-lbl">провинций</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-num">85</div>
+                <div class="stat-lbl">государств</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-num">14</div>
+                <div class="stat-lbl">древ фокусов</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-num">42</div>
+                <div class="stat-lbl">файла событий</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-num">5</div>
+                <div class="stat-lbl">идеологий</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-num">963</div>
+                <div class="stat-lbl">год старта</div>
+              </div>
+            </div>
+
+            <div class="ideologies-box">
+              <h3>Пять сторон миропорядка</h3>
+              <p class="ideologies-sub">Вместо привычных идеологий — борьба добра, греховности и тьмы.</p>
+              <div class="ideology-list">
+                <div class="ideology-pill" style="--id-color: rgb(137, 239, 253);">
+                  <span class="id-swatch"></span>
+                  <span>Светлая сторона</span>
+                </div>
+                <div class="ideology-pill" style="--id-color: rgb(68, 120, 255);">
+                  <span class="id-swatch"></span>
+                  <span>Добро</span>
+                </div>
+                <div class="ideology-pill" style="--id-color: rgb(235, 235, 235);">
+                  <span class="id-swatch"></span>
+                  <span>Греховность</span>
+                </div>
+                <div class="ideology-pill" style="--id-color: rgb(230, 58, 48);">
+                  <span class="id-swatch"></span>
+                  <span>Зло</span>
+                </div>
+                <div class="ideology-pill" style="--id-color: rgb(140, 22, 14);">
+                  <span class="id-swatch"></span>
+                  <span>Тёмная сторона</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Державы 963 года -->
+    <section class="section" id="realms">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Стартовый сценарий • 1 января 963</span>
+          <h2 class="section-title">Державы вселенной «Мельницы»</h2>
+          <p class="section-desc">
+            Ключевые государства из стартового сценария и знаковых регионов мода.
+          </p>
+        </div>
+
+        <div class="realm-grid">
+          <article class="realm-card" data-ideology="good">
+            <div class="realm-media">
+              <img src="assets/portraits/KIE.png" alt="Князь Киевский" class="realm-portrait" loading="lazy" />
+              <img src="assets/flags/KIE.png" alt="Флаг Киева" class="realm-flag" />
+              <span class="realm-tag">KIE</span>
+            </div>
+            <div class="realm-body">
+              <div class="realm-head">
+                <h3>Киев</h3>
+                <span class="ideo-badge ideo-good">Добро</span>
+              </div>
+              <p class="realm-leader">Княжеская династия</p>
+              <p class="realm-desc">В 963 году Киев держит под своей рукой двенадцать княжеств. В столице пустеет казна, бояре спорят о сборах, а дружина разбирается с Соловьём-Разбойником.</p>
+            </div>
+          </article>
+
+          <article class="realm-card" data-ideology="good">
+            <div class="realm-media">
+              <img src="assets/portraits/TDV.png" alt="Иван Царевич" class="realm-portrait" loading="lazy" />
+              <img src="assets/flags/TDV.png" alt="Флаг Тридевятого Царства" class="realm-flag" />
+              <span class="realm-tag">TDV</span>
+            </div>
+            <div class="realm-body">
+              <div class="realm-head">
+                <h3>Тридевятое Царство</h3>
+                <span class="ideo-badge ideo-good">Добро</span>
+              </div>
+              <p class="realm-leader">Царь-батюшка, Иван и Василиса</p>
+              <p class="realm-desc">При дворе спорят, кому доверить корону. Серый Волк ищет безопасные дороги, а Кот разбирается, какие чудеса можно доверить мастерам, а какие оставить под замком.</p>
+            </div>
+          </article>
+
+          <article class="realm-card" data-ideology="good">
+            <div class="realm-media">
+              <img src="assets/portraits/TDS.png" alt="Царь-император" class="realm-portrait" loading="lazy" />
+              <img src="assets/flags/TDS.png" alt="Флаг Тридесятого Государства" class="realm-flag" />
+              <span class="realm-tag">TDS</span>
+            </div>
+            <div class="realm-body">
+              <div class="realm-head">
+                <h3>Тридесятое Государство</h3>
+                <span class="ideo-badge ideo-good">Добро</span>
+              </div>
+              <p class="realm-leader">Царь-император</p>
+              <p class="realm-desc">За столичным блеском смотров и церемоний скрываются нехватка подвод и неясность будущего престола. Встреча с Иваном определит судьбу двух царств.</p>
+            </div>
+          </article>
+
+          <article class="realm-card" data-ideology="sinfulness">
+            <div class="realm-media">
+              <img src="assets/portraits/TEU.png" alt="Крест Тевтонского ордена" class="realm-portrait" loading="lazy" />
+              <img src="assets/flags/TEU.png" alt="Флаг Тевтонского ордена" class="realm-flag" />
+              <span class="realm-tag">TEU</span>
+            </div>
+            <div class="realm-body">
+              <div class="realm-head">
+                <h3>Тевтонский орден</h3>
+                <span class="ideo-badge ideo-sin">Греховность</span>
+              </div>
+              <p class="realm-leader">Рыцарский совет ордена</p>
+              <p class="realm-desc">Суровая сила Прибалтики, балансирующая между безопасностью Запада, Севера и Востока. Пути ордена ведут как к войнам, так и к «Ордену защиты Христианства».</p>
+            </div>
+          </article>
+
+          <article class="realm-card" data-ideology="good">
+            <div class="realm-media">
+              <img src="assets/portraits/SHR.png" alt="Шрек" class="realm-portrait" loading="lazy" />
+              <img src="assets/flags/SHR.png" alt="Флаг Болота Шрека" class="realm-flag" />
+              <span class="realm-tag">SHR</span>
+            </div>
+            <div class="realm-body">
+              <div class="realm-head">
+                <h3>Болото Шрека</h3>
+                <span class="ideo-badge ideo-good">Добро</span>
+              </div>
+              <p class="realm-leader">Шрек, Фиона и Осёл</p>
+              <p class="realm-desc">На западе Англии Гарольда лежит тихое Болото. Облавы Фаркуада приводят к двери Шрека сказочных беглецов — пора решать, оставаться в стороне или бросить вызов двору.</p>
+            </div>
+          </article>
+
+          <article class="realm-card" data-ideology="sinfulness">
+            <div class="realm-media">
+              <img src="assets/portraits/ENG.png" alt="Король Гарольд" class="realm-portrait" loading="lazy" />
+              <img src="assets/flags/ENG.png" alt="Флаг Англии" class="realm-flag" />
+              <span class="realm-tag">ENG</span>
+            </div>
+            <div class="realm-body">
+              <div class="realm-head">
+                <h3>Англия</h3>
+                <span class="ideo-badge ideo-sin">Греховность</span>
+              </div>
+              <p class="realm-leader">Король Гарольд</p>
+              <p class="realm-desc">Возвращение Фионы и Шрека ставит двор перед выбором, пока Фаркуад и Фея-крёстная продвигают собственные планы на судьбу Британских островов.</p>
+            </div>
+          </article>
+
+          <article class="realm-card realm-card-wide" data-ideology="dark">
+            <div class="realm-media">
+              <img src="assets/portraits/SMH.png" alt="Шамаханская царица" class="realm-portrait" loading="lazy" />
+              <img src="assets/flags/SMH.png" alt="Флаг Шамаханского Государства" class="realm-flag" />
+              <span class="realm-tag">SMH</span>
+            </div>
+            <div class="realm-body">
+              <div class="realm-head">
+                <h3>Государство Шамаханское</h3>
+                <span class="ideo-badge ideo-dark">Тёмная сторона</span>
+              </div>
+              <p class="realm-leader">Двор Шамаханской царицы и Чёрного Ворона</p>
+              <p class="realm-desc">За горами и тёмными лесами на Юге правит царица, чей верный Чёрный Ворон принёс весть о способе омоложения и вечной жизни. Теперь её свита готовит великую интригу, способную всколыхнуть соседние державы.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="minor-flags-bar">
+          <span class="minor-title">И ещё десятки держав:</span>
+          <div class="minor-flags">
+            <span class="mini-flag"><img src="assets/flags/BYZ.png" alt="" /> Византия</span>
+            <span class="mini-flag"><img src="assets/flags/POL.png" alt="" /> Польша</span>
+            <span class="mini-flag"><img src="assets/flags/CRM.png" alt="" /> Крымское Ханство</span>
+            <span class="mini-flag"><img src="assets/flags/OAK.png" alt="" /> Лас-Киев</span>
+            <span class="mini-flag"><img src="assets/flags/DUL.png" alt="" /> Дюлок</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Галерея + Конь Юлий -->
+    <section class="section section-alt" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Атмосфера мода</span>
+          <h2 class="section-title">Хроники и голос двора</h2>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card">
+            <img src="assets/hero_kiev.jpg" alt="Три богатыря и конь Юлий возвращаются в Киев" loading="lazy" />
+            <figcaption>«Три богатыря» — загрузочный экран Киева</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="assets/main_menu.jpg" alt="Сказочный пейзаж главного меню мода Мельница" loading="lazy" />
+            <figcaption>Главное меню вселенной «Мельницы»</figcaption>
+          </figure>
+        </div>
+
+        <div class="julius-banner">
+          <img src="assets/portraits/julius.png" alt="Конь Юлий" class="julius-avatar" width="96" height="129" loading="lazy" />
+          <div class="julius-content">
+            <div class="julius-label">Вестник при дворе • Конь Юлий</div>
+            <blockquote id="julius-quote">«Не смешите мои подковы! Пока в UTC−12 не пробьёт полночь, год ещё официально не сменился!»</blockquote>
+            <button type="button" class="btn btn-small" id="next-quote-btn">Ещё мудрость</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Мельница</strong> — фанатский глобальный мод для <em>Hearts of Iron IV</em> (версия 0.1, патч 1.20.*).
+      </div>
+      <div class="footer-note">
+        Цель таймера: <code>2027-01-01T12:00:00Z</code> (острова Бейкер и Хауленд, UTC−12).
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно для карты -->
+  <div class="lightbox" id="map-lightbox" role="dialog" aria-modal="true" aria-label="Карта мода Мельница" hidden>
+    <button type="button" class="lightbox-close" id="close-map-btn" aria-label="Закрыть">×</button>
+    <img src="assets/bg_europe.jpg" alt="Увеличенная политическая карта мира мода Мельница" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
