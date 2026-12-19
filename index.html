@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Мельница — До 1 января 2027 во всём мире</title>
-  <meta name="description" content="Таймер в реальном времени до того момента, как 1 января 2027 года настанет абсолютно во всём мире (UTC−12, острова Бейкер и Хауленд). Официальная страница-отсчёт для мода «Мельница» (Hearts of Iron IV)." />
+  <meta name="description" content="Таймер в реальном времени до релиза мода «Мельница» (Hearts of Iron IV) — 1 января 2027 года." />
   <meta name="theme-color" content="#0d1017" />
   <link rel="icon" href="assets/flags/KIE.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,7 +24,6 @@
         <span class="brand-badge">HOI4 • v0.1</span>
       </a>
       <nav class="nav-links" aria-label="Навигация">
-        <a href="#wave">Волна 2027</a>
         <a href="#mod">О моде</a>
         <a href="#realms">Державы</a>
         <a href="#gallery">Галерея</a>
@@ -45,17 +44,13 @@
 
         <div class="hero-eyebrow">
           <span class="dot-live" id="live-dot"></span>
-          <span id="hero-status-label">ЖИВОЙ ОТСЧЁТ • ВСЕЛЕННАЯ «МЕЛЬНИЦЫ»</span>
+          <span id="hero-status-label">ОТСЧЁТ ДО РЕЛИЗА • ВСЕЛЕННАЯ «МЕЛЬНИЦЫ»</span>
         </div>
 
         <h1 class="hero-title" id="hero-title">
           До 1 января 2027 года<br />
-          <span class="gold-text">абсолютно во всём мире</span>
+          <span class="gold-text">релиз мода «Мельница»</span>
         </h1>
-
-        <p class="hero-subtitle" id="hero-subtitle">
-          Отсчёт идёт до полуночи в самом западном часовом поясе Земли — <strong>UTC−12</strong> (острова Бейкер и Хауленд, <em>1 января 2027, 12:00 UTC</em> / <span id="local-target-text">загрузка...</span>).
-        </p>
 
         <!-- Основной таймер -->
         <div class="countdown-panel" id="countdown-panel" role="timer" aria-live="off">
@@ -84,114 +79,11 @@
           <div class="subsecond-track" aria-hidden="true">
             <div class="subsecond-bar" id="subsecond-bar"></div>
           </div>
-
-          <div class="countdown-meta">
-            <span>Сейчас в мире (UTC): <strong id="now-utc">--:--:--</strong></span>
-            <span class="meta-divider">•</span>
-            <span>Твоё время: <strong id="now-local">--:--:--</strong></span>
-            <span class="meta-divider">•</span>
-            <span id="elapsed-note">До финала волны: <strong>UTC−12</strong></span>
-          </div>
-        </div>
-
-        <!-- Ключевые вехи -->
-        <div class="milestones" aria-label="Ключевые часовые пояса">
-          <article class="milestone-card" id="ms-first">
-            <div class="milestone-top">
-              <span class="ms-offset">UTC+14</span>
-              <span class="ms-badge" id="ms-first-badge">Ожидание</span>
-            </div>
-            <h3>Кирибати (первыми!)</h3>
-            <p class="ms-timer" id="ms-first-timer">--:--:--</p>
-            <p class="ms-date">31 дек 2026, 10:00 UTC</p>
-          </article>
-
-          <article class="milestone-card" id="ms-msk">
-            <div class="milestone-top">
-              <span class="ms-offset">UTC+3</span>
-              <span class="ms-badge" id="ms-msk-badge">Ожидание</span>
-            </div>
-            <h3>Москва / Киев 963 г.</h3>
-            <p class="ms-timer" id="ms-msk-timer">--:--:--</p>
-            <p class="ms-date">31 дек 2026, 21:00 UTC</p>
-          </article>
-
-          <article class="milestone-card" id="ms-utc">
-            <div class="milestone-top">
-              <span class="ms-offset">UTC+0</span>
-              <span class="ms-badge" id="ms-utc-badge">Ожидание</span>
-            </div>
-            <h3>Лондон / Гринвич</h3>
-            <p class="ms-timer" id="ms-utc-timer">--:--:--</p>
-            <p class="ms-date">1 янв 2027, 00:00 UTC</p>
-          </article>
-
-          <article class="milestone-card milestone-final" id="ms-last">
-            <div class="milestone-top">
-              <span class="ms-offset">UTC−12</span>
-              <span class="ms-badge" id="ms-last-badge">Финал</span>
-            </div>
-            <h3>Бейкер и Хауленд</h3>
-            <p class="ms-timer" id="ms-last-timer">--:--:--</p>
-            <p class="ms-date">1 янв 2027, 12:00 UTC</p>
-          </article>
         </div>
 
         <div class="hero-actions">
-          <a href="#wave" class="btn btn-primary">Смотреть волну по планете</a>
+          <a href="#mod" class="btn btn-primary">О моде</a>
           <a href="#realms" class="btn btn-ghost">Державы 963 года</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Волна Нового года по часовым поясам -->
-    <section class="section" id="wave">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag">26 часов перехода</span>
-          <h2 class="section-title">Волна Нового года по часовым поясам</h2>
-          <p class="section-desc">
-            Новый год шагает по Земле с востока на запад: от островов Лайн (<code>UTC+14</code>) до необитаемых островов Бейкер и Хауленд (<code>UTC−12</code>). Нажми на любой пояс, чтобы увидеть точное время встречи 2027-го.
-          </p>
-        </div>
-
-        <div class="wave-box">
-          <div class="wave-summary">
-            <div>
-              <div class="wave-stat-label">Поясов уже в 2027 году</div>
-              <div class="wave-stat-value"><span id="zones-done">0</span> <span class="muted">/ 27</span></div>
-            </div>
-            <div class="wave-progress-wrap">
-              <div class="wave-progress-head">
-                <span id="wave-status-text">Планета ещё готовится встречать 2027 год</span>
-                <strong id="wave-percent">0.0%</strong>
-              </div>
-              <div class="wave-progress-track">
-                <div class="wave-progress-fill" id="wave-progress-fill"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="tz-strip" id="tz-strip" role="list" aria-label="Шкала часовых поясов от UTC+14 до UTC-12"></div>
-
-          <div class="tz-inspector" id="tz-inspector">
-            <div class="tz-insp-main">
-              <span class="tz-insp-offset" id="tz-insp-offset">UTC+3</span>
-              <div>
-                <div class="tz-insp-name" id="tz-insp-name">Москва, Санкт-Петербург, Минск, Найроби</div>
-                <div class="tz-insp-time" id="tz-insp-time">Полночь 2027 наступит: 31 декабря 2026, 21:00 UTC</div>
-              </div>
-            </div>
-            <div class="tz-insp-countdown" id="tz-insp-countdown">--:--:--</div>
-          </div>
-
-          <div class="preview-controls">
-            <span class="preview-label">Режим предпросмотра волны:</span>
-            <button type="button" class="chip is-active" data-sim="live">Реальное время</button>
-            <button type="button" class="chip" data-sim="half">Середина волны (UTC+1)</button>
-            <button type="button" class="chip" data-sim="final">Финал (−3 сек до 100%)</button>
-            <button type="button" class="chip" data-sim="celebrate">100% Земли в 2027!</button>
-          </div>
         </div>
       </div>
     </section>
@@ -438,7 +330,7 @@
           <img src="assets/portraits/julius.png" alt="Конь Юлий" class="julius-avatar" width="96" height="129" loading="lazy" />
           <div class="julius-content">
             <div class="julius-label">Вестник при дворе • Конь Юлий</div>
-            <blockquote id="julius-quote">«Не смешите мои подковы! Пока в UTC−12 не пробьёт полночь, год ещё официально не сменился!»</blockquote>
+            <blockquote id="julius-quote">«Не смешите мои подковы! До релиза считанные дни — успеваем доделать все фокусы!»</blockquote>
             <button type="button" class="btn btn-small" id="next-quote-btn">Ещё мудрость</button>
           </div>
         </div>
@@ -452,7 +344,7 @@
         <strong>Мельница</strong> — фанатский глобальный мод для <em>Hearts of Iron IV</em> (версия 0.1, патч 1.20.*).
       </div>
       <div class="footer-note">
-        Цель таймера: <code>2027-01-01T12:00:00Z</code> (острова Бейкер и Хауленд, UTC−12).
+        Релиз запланирован на 1 января 2027 года.
       </div>
     </div>
   </footer>
