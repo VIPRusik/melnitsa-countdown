@@ -802,6 +802,11 @@ code {
   gap: 0.8rem;
 }
 
+.footer-centered {
+  justify-content: center;
+  text-align: center;
+}
+
 /* Lightbox */
 .lightbox {
   position: fixed;
